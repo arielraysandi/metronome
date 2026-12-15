@@ -1,1 +1,173 @@
+@import "@fontsource-variable/inter-tight/wght.css";
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ground: #0d0e10;
+  --color-surface: #16181b;
+  --color-raised: #1f2226;
+  --color-line: #2b2f34;
+  /* Inactive marks (beat dots, idle needle): the dimmest value that still clears 3:1 on surface. */
+  --color-dim: #63686f;
+  --color-ink: #f2f0ea;
+  --color-muted: #9a9ea6;
+  --color-accent: #f6b73c;
+  --color-accent-ink: #1a1306;
+  --color-good: #5bd68a;
+  --color-off: #f2785c;
+
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --breakpoint-xs: 22.5rem;
+}
+
+/* A phone on its side: too short to stack, so cards go two columns. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 32rem));
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent), transparent 65%);
+    color: var(--color-ink);
+  }
+
+  html {
+    caret-color: var(--color-accent);
+    scrollbar-color: var(--color-line) var(--color-ground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* One button system: hover steps 1px up, press sinks 1px and scales .985. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border-radius: 0.875rem;
+    font-weight: 600;
+    user-select: none;
+    /* No double-tap zoom: rapid tap-tempo taps must all register. */
+    touch-action: manipulation;
+    transition:
+      transform 120ms var(--ease-ui),
+      background-color 120ms var(--ease-ui),
+      border-color 120ms var(--ease-ui);
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-secondary {
+    background: var(--color-raised);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+  .btn-icon {
+    width: 3rem;
+    padding-inline: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+      transition-duration: 150ms;
+    }
+    .btn-primary:hover {
+      background: color-mix(in oklab, var(--color-accent), var(--color-ink) 14%);
+    }
+    .btn-secondary:hover {
+      background: color-mix(in oklab, var(--color-raised), var(--color-ink) 6%);
+      border-color: color-mix(in oklab, var(--color-line), var(--color-ink) 18%);
+    }
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+  /* aria-disabled, not disabled: a disabled button drops keyboard focus the moment
+     it disables itself (± at a limit, Start while the mic is starting). */
+  .btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+    pointer-events: none;
+  }
+
+  /* Tempo slider */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3rem;
+    background: transparent;
+    cursor: pointer;
+    --fill: 50%;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent) var(--fill),
+      var(--color-line) var(--fill)
+    );
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+  .range::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-accent);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    border: 4px solid var(--color-accent);
+    transition: transform 150ms var(--ease-ui);
+  }
+  .range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    border: 4px solid var(--color-accent);
+  }
+  .range:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+  .range:focus-visible {
+    outline-offset: -2px;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
