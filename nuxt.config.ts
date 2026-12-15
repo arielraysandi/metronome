@@ -6,11 +6,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   ssr: false,
 
-  runtimeConfig: {
-    public: {
-      baseURL: "",
-    },
-  },
+  // runtimeConfig: {
+  //   public: {
+  //     baseURL: "",
+  //   },
+  // },
 
   app: {
     head: {
@@ -36,14 +36,6 @@ export default defineNuxtConfig({
     server: {
       allowedHosts: true
     }
-  },
-
-  modules: [
-    "@pinia/nuxt",
-  ],
-
-  pinia: {
-    storesDirs: ["./stores/**"],
   },
 
   typescript: {

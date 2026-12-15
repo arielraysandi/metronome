@@ -18,6 +18,10 @@ logs
 .fleet
 .idea
 
+# AI helper files
+CLAUDE.md
+PRODUCT.md
+
 # Local env files
 .env
 .env.*
